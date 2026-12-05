@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="kn">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#00695c"><title>KundaFresh | ಕುಂದಾಪುರದ ತಾಜಾ ಡೆಲಿವರಿ</title>
+  <link rel="manifest" href="manifest.json"><link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top"><div><h1>🐟 KundaFresh</h1><small>ಕುಂದಾಪುರದ ತಾಜಾ ಮೀನು & ಚಿಕನ್ ಡೆಲಿವರಿ</small></div><a class="btn light" href="login.html">Staff Login</a></header>
+<main class="wrap">
+  <section class="hero"><h2>ತಾಜಾತನ ನಿಮ್ಮ ಮನೆ ಬಾಗಿಲಿಗೆ</h2><p>ಬೆಳಿಗ್ಗೆ 7:00 – 10:30 | ಆಯ್ದ ಸೇವಾ ವಲಯಗಳಲ್ಲಿ</p></section>
+  <section class="panel">
+    <label for="zoneSelect">📍 ನಿಮ್ಮ ಏರಿಯಾ ಆಯ್ಕೆ ಮಾಡಿ</label>
+    <select id="zoneSelect">
+      <option value="Bagvadi - Hemmadi - Noojadi - Haklady">ಬಗ್ವಾಡಿ – ಹೆಮ್ಮಾಡಿ – ನೂಜಾಡಿ – ಹಕ್ಲಾಡಿ</option>
+      <option value="Kundapura - Koteshwara - Tekkatte">ಕುಂದಾಪುರ – ಕೋಟೇಶ್ವರ – ತೆಕ್ಕಟ್ಟೆ</option>
+      <option value="Wondse - Chittur - Kollur" disabled>ವಂಡ್ಸೆ – ಚಿತ್ತೂರು – ಕೊಲ್ಲೂರು (ಶೀಘ್ರದಲ್ಲೇ)</option>
+      <option value="Trasi - Maravanthe - Byndoor" disabled>ತ್ರಾಸಿ – ಮರವಂತೆ – ಬೈಂದೂರು (ಶೀಘ್ರದಲ್ಲೇ)</option>
+    </select>
+  </section>
+  <nav class="categories">
+    <button class="category active" data-cat="fish">🐟<span>ತಾಜಾ ಮೀನು</span></button>
+    <button class="category" data-cat="chicken">🍗<span>ಚಿಕನ್</span></button>
+  </nav>
+  <div class="row"><h2 id="catalogTitle">ಇವತ್ತಿನ ತಾಜಾ ಮೀನು</h2><button class="btn outline" id="refreshBtn">Refresh</button></div>
+  <div id="productList" class="grid"><p class="muted">ಉತ್ಪನ್ನಗಳನ್ನು ಲೋಡ್ ಮಾಡಲಾಗುತ್ತಿದೆ…</p></div>
+  <section class="panel track"><h3>📦 ನನ್ನ ಆರ್ಡರ್‌ಗಳು</h3><p class="muted">ಈ ಸಾಧನದಿಂದ ಮಾಡಿದ ಆರ್ಡರ್‌ಗಳ ಸ್ಥಿತಿಯನ್ನು ಇಲ್ಲಿ ನೋಡಬಹುದು.</p><div id="myOrders">ಲೋಡ್ ಆಗುತ್ತಿದೆ…</div></section>
+</main>
+<div id="cartBar" class="cartbar hidden"><div><b id="cartCount">0 Items</b><br><span id="cartTotal">₹0</span></div><button class="btn orange" id="checkoutBtn">Checkout →</button></div>
+<div id="checkoutModal" class="modal hidden"><div class="modalbox"><button class="x" data-close="checkoutModal">×</button><h2>ಆರ್ಡರ್ ವಿವರ</h2><div id="cartSummary"></div>
+<label>ನಿಮ್ಮ ಹೆಸರು</label><input id="custName" maxlength="70" autocomplete="name">
+<label>ಮೊಬೈಲ್ ನಂಬರ್</label><input id="custPhone" type="tel" inputmode="numeric" maxlength="10" placeholder="10 ಅಂಕಿಯ ನಂಬರ್">
+<label>ವಿಳಾಸ / ಲ್ಯಾಂಡ್‌ಮಾರ್ಕ್</label><textarea id="custAddress" rows="3" maxlength="350"></textarea>
+<label>ಕಟಿಂಗ್ ಸೂಚನೆ (ಐಚ್ಛಿಕ)</label><textarea id="orderNote" rows="2" maxlength="250"></textarea>
+<p id="billSummary" class="bill"></p><button class="btn full" id="placeOrderBtn">ಆರ್ಡರ್ ದೃಢೀಕರಿಸಿ</button><p class="tiny muted">ಆರ್ಡರ್ ದೃಢೀಕರಿಸಿದ ನಂತರ WhatsApp ತೆರೆಯುತ್ತದೆ.</p></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="js/firebase-config.js"></script><script src="js/common.js"></script><script src="js/customer.js"></script>
+</body></html>
